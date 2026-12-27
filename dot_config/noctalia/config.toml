@@ -1,3 +1,17 @@
 [bar.default]
 # Extend the bar edge-to-edge instead of insetting it from both sides.
 margin_ends = 0
+
+[widget.tray]
+hide_passive = false
+
+[idle]
+behavior_order = ["lock", "screen-off"]
+
+[idle.behavior.lock]
+timeout = 300
+action = "lock"
+
+[idle.behavior.screen-off]
+timeout = 600
+action = "screen_off"

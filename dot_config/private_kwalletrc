@@ -1,0 +1,8 @@
+[Wallet]
+First Use=false
+
+[KSecretD]
+Enabled=false
+
+[Migration]
+MigrateTo3rdParty=true

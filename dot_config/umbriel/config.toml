@@ -1,5 +1,5 @@
 [general]
-autostart = ["noctalia", "systemctl --user start --no-block plasma-kwallet-pam.service", "flatpak run com.discordapp.Discord", "flatpak run com.spotify.Client"]
+autostart = ["noctalia", "xembedsniproxy", "flatpak run com.discordapp.Discord", "flatpak run com.spotify.Client"]
 
 [output.DP-1]
 mode = "2560x1440@165"
@@ -86,6 +86,7 @@ layout.mode = "dwindle"
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
 "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
 "Mod+Ctrl+A" = "spawn noctalia msg annotate"
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 
 # App launchers
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
