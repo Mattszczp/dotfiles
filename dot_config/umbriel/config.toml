@@ -19,15 +19,15 @@ position = [2560, 180]
 scale =1
 workspaces = 2
 
-# Classic non-scrolling tiling (dwm-style master/stack) with gaps
+# Classic non-scrolling tiling (dwm-style master/stack)
 [layout]
 mode = "master"
-gap = 8
+gap = 0
 
 [appearance]
 prefer_no_csd = true
 border_width = 2
-corner_radius = 10
+corner_radius = 0
 
 [appearance.blur]
 enabled = true
