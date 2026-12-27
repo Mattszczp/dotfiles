@@ -1,0 +1,131 @@
+[general]
+autostart = ["noctalia", "systemctl --user start --no-block plasma-kwallet-pam.service", "flatpak run com.discordapp.Discord", "flatpak run com.spotify.Client"]
+
+[output.DP-1]
+mode = "2560x1440@165"
+position = [0, 0]
+scale = 1
+focus_at_startup = true
+
+[output.HDMI-A-1]
+mode = "1920x1080@60"
+position = [2560, 180]
+scale =1
+workspaces = 2
+
+# Classic non-scrolling tiling (dwm-style master/stack) with gaps
+[layout]
+mode = "master"
+gap = 8
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 10
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+# Blur all windows
+[[window_rule]]
+blur = true
+blur_optimized = true
+
+# Float Noctalia's settings window
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+
+# Discord and Spotify open on workspace 2 of the second monitor
+[[window_rule]]
+match.app_id = "^(com\\.discordapp\\.Discord|discord)$"
+default_output = "HDMI-A-1"
+default_workspace = 2
+
+[[window_rule]]
+match.app_id = "^(com\\.spotify\\.Client|spotify)$"
+default_output = "HDMI-A-1"
+default_workspace = 2
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+blur = true
+blur_ignore_alpha = 0.6
+blur_optimized = false
+
+# Side-by-side split view on workspace 2 of the second monitor
+[[workspace]]
+index = 2
+output = "HDMI-A-1"
+layout.mode = "dwindle"
+
+[keybinds]
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+"Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
+"Mod+Ctrl+A" = "spawn noctalia msg annotate"
+
+# App launchers
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
+
+# Window essentials
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# Workspaces
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# Monitors
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+Shift+Left" = "window-move-to-output-left"
+"Mod+Ctrl+Shift+Right" = "window-move-to-output-right"
+"Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
+"Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+
+"XF86AudioRaiseVolume" = "spawn noctalia msg volume-up"
+"XF86AudioLowerVolume" = "spawn noctalia msg volume-down"
+"XF86AudioMute" = "spawn noctalia msg volume-mute"
+"XF86MonBrightnessUp" = "spawn noctalia msg brightness-up"
+"XF86MonBrightnessDown" = "spawn noctalia msg brightness-down"
+
+[include.optional]
+files = ["noctalia.toml"]

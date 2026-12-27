@@ -1,0 +1,3 @@
+[bar.default]
+# Extend the bar edge-to-edge instead of insetting it from both sides.
+margin_ends = 0
