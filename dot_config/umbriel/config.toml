@@ -60,6 +60,12 @@ match.app_id = "^(com\\.spotify\\.Client|spotify)$"
 default_output = "HDMI-A-1"
 default_workspace = 2
 
+# OBS opens on workspace 1 of the second monitor
+[[window_rule]]
+match.app_id = "^(com\\.obsproject\\.Studio|obs)$"
+default_output = "HDMI-A-1"
+default_workspace = 1
+
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 blur = true
@@ -96,6 +102,8 @@ layout.mode = "dwindle"
 "Mod+Shift+Down" = "window-move-down"
 "Mod+Shift+Up" = "window-move-up"
 "Mod+Shift+Right" = "column-move-right"
+"Mod+Minus" = "window-modify-primary-extent -0.05"
+"Mod+Equal" = "window-modify-primary-extent +0.05"
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
@@ -119,6 +127,9 @@ layout.mode = "dwindle"
 "Mod+Shift+7" = "window-move-to-workspace --index 7"
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Tab" = "workspace-focus-last"
 
 # Monitors
 "Mod+Ctrl+Left" = "output-focus-left"
