@@ -7,6 +7,12 @@ position = [0, 0]
 scale = 1
 focus_at_startup = true
 
+[output.DP-1.layout]
+mode = "scrolling"
+
+[output.DP-1.layout.scrolling]
+default_extent_fraction = 0.5
+
 [output.HDMI-A-1]
 mode = "1920x1080@60"
 position = [2560, 180]
@@ -78,6 +84,7 @@ layout.mode = "dwindle"
 # App launchers
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 
 # Window essentials
 "Mod+Q" = { action = "window-close", repeat = false }
