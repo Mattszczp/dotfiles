@@ -17,7 +17,13 @@ default_extent_fraction = 0.5
 mode = "1920x1080@60"
 position = [2560, 180]
 scale =1
-workspaces = 2
+workspaces = "dynamic"
+
+[output.HDMI-A-1.layout]
+mode = "scrolling"
+
+[output.HDMI-A-1.layout.scrolling]
+default_extent_fraction = 0.8
 
 # Classic non-scrolling tiling (dwm-style master/stack)
 [layout]
@@ -60,11 +66,12 @@ match.app_id = "^(com\\.spotify\\.Client|spotify)$"
 default_output = "HDMI-A-1"
 default_workspace = 2
 
-# OBS opens on workspace 1 of the second monitor
+# OBS opens on workspace 1 of the second monitor as a half-width column
 [[window_rule]]
 match.app_id = "^(com\\.obsproject\\.Studio|obs)$"
 default_output = "HDMI-A-1"
 default_workspace = 1
+default_scrolling_extent = 0.5
 
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
@@ -72,15 +79,16 @@ blur = true
 blur_ignore_alpha = 0.6
 blur_optimized = false
 
-# Side-by-side split view on workspace 2 of the second monitor
+# Spotify and Discord side by side, 50/50, on workspace 2 of the second monitor
 [[workspace]]
 index = 2
 output = "HDMI-A-1"
-layout.mode = "dwindle"
+layout.scrolling.default_extent_fraction = 0.5
 
 [keybinds]
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+H" = "spawn noctalia msg panel-toggle control-center home"
 "Mod+Comma" = "spawn noctalia msg settings-toggle"
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
@@ -106,7 +114,7 @@ layout.mode = "dwindle"
 "Mod+Minus" = "window-modify-primary-extent -0.05"
 "Mod+Equal" = "window-modify-primary-extent +0.05"
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
-"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
 
 # Workspaces
