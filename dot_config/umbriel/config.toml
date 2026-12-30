@@ -66,12 +66,18 @@ match.app_id = "^(com\\.spotify\\.Client|spotify)$"
 default_output = "HDMI-A-1"
 default_workspace = 2
 
-# OBS opens on workspace 1 of the second monitor as a half-width column
+# Leafyrino (30%) and OBS (70%) side by side on workspace 3 of the second monitor
+[[window_rule]]
+match.app_id = "^(chatterino|com\\.leafyzito\\.leafyrino)$"
+default_output = "HDMI-A-1"
+default_workspace = 3
+default_scrolling_extent = 0.3
+
 [[window_rule]]
 match.app_id = "^(com\\.obsproject\\.Studio|obs)$"
 default_output = "HDMI-A-1"
-default_workspace = 1
-default_scrolling_extent = 0.5
+default_workspace = 3
+default_scrolling_extent = 0.7
 
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
