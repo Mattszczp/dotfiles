@@ -17,7 +17,7 @@ default_extent_fraction = 0.5
 mode = "1920x1080@60"
 position = [2560, 180]
 scale =1
-workspaces = "dynamic"
+workspaces = 3
 
 [output.HDMI-A-1.layout]
 mode = "scrolling"
